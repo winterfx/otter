@@ -4,7 +4,7 @@
  */
 window.BIRTHDAY_CONFIG = {
   // 网页标题（在微信分享或顶部栏显示）
-  pageTitle: '1995 — 2026 · Happy Birthday, Otter',
+  pageTitle: 'Happy Birthday, Otter · 2026',
 
   // 她的昵称 / 称呼
   recipientName: 'Otter',
@@ -15,7 +15,7 @@ window.BIRTHDAY_CONFIG = {
 
   // 第一幕：开场点亮蜡烛
   intro: {
-    eyebrow: 'WINTER · 1995 — 2026',
+    eyebrow: 'DECEMBER · 2026',
     title: '生日快乐，Otter',
     subtitle: '',
     hint: '轻点蜡烛',

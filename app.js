@@ -79,7 +79,7 @@
   // ==================== 初始化配置与静态插画 ====================
   function hydrateContent() {
     document.title = cfg.pageTitle;
-    topYearPill.textContent = `${cfg.birthYear} — ${cfg.currentYear}`;
+    topYearPill.textContent = `SINCE ${cfg.birthYear}`;
 
     document.getElementById('introEyebrow').textContent = cfg.intro.eyebrow;
     document.getElementById('introTitle').textContent = cfg.intro.title;
