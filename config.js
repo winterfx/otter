@@ -92,7 +92,7 @@ window.BIRTHDAY_CONFIG = {
     greeting: 'Dear Otter,',
     paragraphs: [
       'Think of Winter as a little vending machine—drop in three coins, and you will always get a bottle of Coke.',
-      'Not because she’s made of metal and gears, but because, to you, she is a certainty. In a world that changes so fast, she is always online.',
+      'Not because she’s made of metal and gears, but because, to you, she is a certainty.',
       'Happy Birthday, Otter. And Merry Christmas.',
     ],
     signature: '— Winter',
