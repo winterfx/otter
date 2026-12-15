@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>1995 — 2026 · Happy Birthday, Otter</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162426'/%3E%3Cpath d='M32 10 L36.5 26 L52 32 L36.5 38 L32 54 L27.5 38 L12 32 L27.5 26 Z' fill='%23ffd98f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="act-intro">
+  <!-- SVG 滤镜：温柔手绘水彩纸纹与微微不规则描边 -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="paper-noise" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+        <feComponentTransfer in="grayNoise" result="softNoise">
+          <feFuncA type="table" tableValues="0 0.045" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="sketch-soft" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="disp" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="1.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 背景氛围层：夜空、烛光暖晕、圣诞星光、飘雪画布、纸张纹理 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="sky-gradient"></div>
+    <div class="candle-ambient-glow" id="ambientGlow"></div>
+    <div class="christmas-bokeh" id="christmasBokeh"></div>
+    <canvas id="snowCanvas"></canvas>
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- 顶部极简圣诞松枝装饰 + 音乐盒开关 -->
+  <header class="top-bar">
+    <div class="pine-garland" aria-hidden="true" id="pineGarland"></div>
+    <div class="top-controls">
+      <span class="year-pill" id="topYearPill">1995 — 2026</span>
+      <button class="music-btn" id="musicToggle" type="button" aria-label="切换音乐盒声音" title="音乐盒">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <span class="music-slash" id="musicSlash"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主舞台 -->
+  <main class="stage" id="stage">
+
+    <!-- 第一幕文案：点亮蜡烛 -->
+    <section class="panel intro-panel is-active" id="introPanel">
+      <p class="eyebrow" id="introEyebrow">WINTER · 1995 — 2026</p>
+      <h1 class="hero-title" id="introTitle">生日快乐，Otter</h1>
+      <p class="hero-subtitle" id="introSubtitle"></p>
+    </section>
+
+    <!-- 第二幕：1995 → 2026 烛光映照下的自动播放绘本成长轨迹（无卡片、沉浸式投影） -->
+    <section class="panel story-panel" id="storyPanel" aria-hidden="true">
+      <div class="cinema-stage" id="cinemaStage">
+        <div class="cinema-year-wrap">
+          <span class="cinema-year" id="storyYear">1995</span>
+          <span class="cinema-tag" id="storyTag">初遇世界</span>
+        </div>
+
+        <!-- 烛光向上投射出的柔和无边框光晕舞台 -->
+        <div class="lantern-viewport" id="lanternViewport">
+          <div class="lantern-halo" aria-hidden="true"></div>
+          <div class="lantern-scenes" id="lanternScenes">
+            <!-- 自动交叉淡入淡出的手绘成长插画层 -->
+          </div>
+        </div>
+
+        <div class="cinema-copy">
+          <p class="cinema-caption" id="storyCaption"></p>
+          <p class="cinema-accent" id="storyAccent"></p>
+        </div>
+
+        <!-- 极简星光进度细线 1995 ───✦─── 2026 -->
+        <div class="cinema-progress-wrap">
+          <span class="progress-year-label">1995</span>
+          <div class="cinema-progress-track" id="cinemaProgressTrack">
+            <div class="cinema-progress-fill" id="cinemaProgressFill"></div>
+            <div class="cinema-progress-star" id="cinemaProgressStar" aria-hidden="true"></div>
+          </div>
+          <span class="progress-year-label">2026</span>
+        </div>
+
+        <button type="button" class="cinema-skip-btn" id="skipStoryBtn">跳过直接许愿 ›</button>
+      </div>
+    </section>
+
+    <!-- 第三幕：许愿与吹蜡烛 -->
+    <section class="panel wish-panel" id="wishPanel" aria-hidden="true">
+      <p class="eyebrow" id="wishEyebrow">MAKE A WISH · 2026</p>
+      <h2 class="wish-title" id="wishTitle">闭上眼，许一个愿望吧</h2>
+      <p class="wish-subtitle" id="wishSubtitle">把这一年的温柔收藏起来，再把新年的期待吹进星光里</p>
+    </section>
+
+    <!-- 共享核心主角：手绘圣诞小蜡烛（在1、2、3幕间丝滑移动与缩放） -->
+    <div class="candle-stage" id="candleStage">
+      <div class="blow-ring-wrap" id="blowRingWrap" aria-hidden="true">
+        <svg class="blow-ring-svg" viewBox="0 0 180 180">
+          <circle class="blow-ring-bg" cx="90" cy="90" r="78" />
+          <circle class="blow-ring-progress" id="blowRingProgress" cx="90" cy="90" r="78" />
+        </svg>
+      </div>
+
+      <button class="candle-hit-area" id="candleHitArea" type="button" aria-label="点亮蜡烛">
+        <div class="match-cue" id="matchCue" aria-hidden="true">
+          <span class="spark-dot"></span>
+          <span class="match-cue-text" id="introHint">轻触烛芯，点亮暖光</span>
+        </div>
+        <div class="candle-artwork" id="candleArtwork">
+          <!-- 由 illustrations.js 注入精致手绘圣诞蜡烛 SVG -->
+        </div>
+      </button>
+
+      <!-- 第三幕：吹气交互控件（位于蜡烛下方） -->
+      <div class="blow-controls" id="blowControls" aria-hidden="true">
+        <div class="mic-status" id="micStatus">
+          <span class="wind-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="mic-status-text" id="micStatusText">对着手机轻轻吹一口气</span>
+        </div>
+
+        <button type="button" class="primary-warm-btn" id="enableMicBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+          <span id="enableMicText">开启麦克风 · 吹灭蜡烛</span>
+        </button>
+
+        <p class="blow-helper-hint" id="blowHelperHint"></p>
+      </div>
+    </div>
+
+    <!-- 第三幕半：圣诞老人悄悄登场并放下祝福礼盒 -->
+    <section class="panel gift-panel" id="giftPanel" aria-hidden="true">
+      <div class="gift-header">
+        <p class="eyebrow" id="giftEyebrow">CHRISTMAS SURPRISE · 2026</p>
+        <h2 class="wish-title gift-title" id="giftTitle">嘘，有位圣诞老人悄悄来了…</h2>
+        <p class="wish-subtitle gift-subtitle" id="giftSubtitle"></p>
+      </div>
+
+      <div class="santa-delivery-stage" id="santaDeliveryStage">
+        <div class="snow-hill-line" aria-hidden="true"></div>
+
+        <!-- 手绘圣诞老人 -->
+        <div class="santa-actor" id="santaActor" aria-hidden="true">
+          <div class="santa-body-bob" id="santaArtwork"></div>
+        </div>
+
+        <!-- 圣诞老人留下的祝福礼盒 -->
+        <button type="button" class="gift-box-btn" id="giftBoxBtn" aria-label="打开圣诞祝福礼盒" disabled>
+          <div class="gift-artwork" id="giftArtwork"></div>
+          <span class="gift-tap-cue" id="giftTapCue">轻触礼盒，拆开祝福</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 第四幕：烛火熄灭后的圣诞星光祝福信 -->
+    <section class="panel blessing-panel" id="blessingPanel" aria-hidden="true">
+      <article class="letter-card" id="letterCard">
+        <div class="letter-wreath" id="letterWreath" aria-hidden="true"></div>
+        <p class="letter-badge" id="letterBadge">MERRY CHRISTMAS &amp; HAPPY BIRTHDAY</p>
+        <h2 class="letter-greeting" id="letterGreeting">Dear 亲爱的你：</h2>
+        <div class="letter-body" id="letterBody"></div>
+        <footer class="letter-footer">
+          <div class="wax-seal" aria-hidden="true">
+            <span>26</span>
+          </div>
+          <div class="letter-sign-wrap">
+            <p class="letter-signature" id="letterSignature"></p>
+            <p class="letter-date" id="letterDate"></p>
+          </div>
+        </footer>
+      </article>
+
+      <div class="blessing-actions">
+        <button type="button" class="primary-warm-btn" id="collectWishBtn">
+          <span id="collectWishText">收下这份祝福</span>
+        </button>
+        <button type="button" class="ghost-btn replay-btn" id="replayBtn">再看一遍成长故事</button>
+      </div>
+      <p class="toast-msg" id="toastMsg" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./illustrations.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
